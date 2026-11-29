@@ -1,6 +1,8 @@
 # Emergence-Automata-Lab
 
-[🌐 Ver en vivo en GitHub Pages](https://sil.github.io/Emergence-Automata-Lab/)
+> «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
+
+[🌐 Ver en vivo en GitHub Pages](https://amurlaniakea.github.io/Emergence-Automata-Lab/)
 
 Laboratorio interactivo de **morfogénesis y sistemas fuera del equilibrio** basado en un solucionador numérico por diferencias finitas en 2D del modelo de reacción-difusión de **Gray-Scott**, construido con **0 dependencias externas** (HTML5, CSS3 nativo y JavaScript plano).
 
@@ -12,29 +14,51 @@ $$\frac{\partial u}{\partial t} = D_u \nabla^2 u - u v^2 + F(1 - u)$$
 
 $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k) v$$
 
-- **Operador Laplaciano ($\nabla^2$):** Convolución discreta con un **kernel de 9 puntos** (pesos: centro $-1.0$, vecinos ortogonales $+0.2$, vecinos diagonales $+0.05$) e integración explícita de Euler ($\Delta t = 1.0$) con $D_u = 0.2097$ y $D_v = 0.1050$.
-- **Rendimiento en CPU sin dependencias:** Rejilla interna de **200 × 200** celdas en `Float32Array` (intercambio de buffers sin reasignaciones), reescalada visualmente a **450 × 450** píxeles mediante CSS con `image-rendering: pixelated`, ejecutando **10 subpasos físicos** por ciclo de `requestAnimationFrame` antes de volcar el resultado a `ImageData`.
+- **Operador Laplaciano ($\nabla^2$):** convolución discreta con un **kernel de 9 puntos** (centro $-1.0$, vecinos ortogonales $+0.2$, diagonales $+0.05$) e integración explícita de Euler ($\Delta t = 1.0$). Es el kernel de [Karl Sims](https://karlsims.com/rd.html) y equivale a $0.3\,\nabla^2$ (Laplaciano isótropo de 9 puntos), así que la difusión efectiva por paso es $0.3\,D$.
+- **Difusión:** D_u = 1.0 y D_v = 0.5 (valores de Karl Sims para este kernel).
+- **Estructura del código:** el motor numérico vive en [`src/gray-scott.js`](src/gray-scott.js) (sin DOM, usable desde Node y desde el navegador) y la interfaz en [`index.html`](index.html).
+- **Rendimiento en CPU sin dependencias:** rejilla de **200 × 200** celdas en `Float32Array` (intercambio de buffers sin reasignaciones), mostrada a **450 × 450** píxeles con `image-rendering: pixelated`, con **10 subpasos** por ciclo de `requestAnimationFrame`.
 
 ## Interfaz y controles
 
-- **Controles de precisión (4 decimales):**
-  - **Tasa de alimentación ($F$):** de `0.0100` a `0.0900`.
-  - **Tasa de eliminación ($k$):** de `0.0450` a `0.0700`.
-- **Preajustes morfológicos de Turing:**
-  - **Bacterias/Mitosis:** `F = 0.0545`, `k = 0.0620`
-  - **Corales/Laberinto:** `F = 0.0367`, `k = 0.0649`
-  - **Ondas Caóticas:** `F = 0.0260`, `k = 0.0530`
-  - **Solitones/Puntos:** `F = 0.0290`, `k = 0.0570`
-- **Perturbar / Resetear:** Restablece el campo a $U = 1.0, V = 0.0$ e inyecta una semilla central aleatoria de $V$ para iniciar la morfogénesis.
-- **Siembra interactiva en vivo:** Haz clic y arrastra el cursor sobre el lienzo para inyectar concentraciones locales de compuesto $V$ y perturbar la dinámica en tiempo real.
+- **Controles de precisión (4 decimales):** tasa de alimentación $F$ de `0.0100` a `0.0900` y tasa de eliminación $k$ de `0.0450` a `0.0700`.
+- **Preajustes** (cada uno con su propio radio de semilla):
+
+| Preajuste | Parámetros | Morfología observada |
+|---|---|---|
+| Coral/Laberinto | F = 0.0545, k = 0.0620 | Laberinto/coral ramificado («coral growth» de Karl Sims) |
+| Mitosis/Puntos | F = 0.0367, k = 0.0649 | Puntos que se dividen y forman red hexagonal («mitosis» de Karl Sims) |
+| Agujeros | F = 0.0260, k = 0.0530 | Red de huecos sobre fondo de V |
+| Laberinto fino | F = 0.0290, k = 0.0570 | Franjas tipo laberinto |
+
+  Los nombres describen la morfología observada en simulación; son analogías ilustrativas, no una clasificación formal.
+- **Perturbar / Resetear:** restablece $U = 1.0$, $V = 0.0$ e inyecta una semilla central aleatoria de $V$.
+- **Siembra interactiva:** clic y arrastre sobre el lienzo para inyectar $V$ en tiempo real.
+- **Pausar / Reanudar:** arranca en pausa si el sistema pide `prefers-reduced-motion`.
 
 ## Honestidad epistemológica y límites de hardware
 
-Dentro de la propia aplicación (en el bloque desplegable `<details>` inferior) se documentan tres puntos clave:
-1. **Ecuaciones discretas:** Esquema explícito de diferencias finitas sobre la rejilla toroidal de 200 × 200.
-2. **Idealización determinista:** No incorpora ruido estocástico macroscópico (fuera de la siembra inicial o la intervención del usuario), ni bioquímica celular real, advección o termodinámica microscópica completa.
-3. **Límites de ejecución síncrona en JS plano:** Todo el cálculo se ejecuta de forma síncrona en el hilo principal de la CPU; cargas elevadas o limitaciones térmicas/energéticas del equipo pueden afectar la tasa de fotogramas.
+1. **Ecuaciones discretas:** esquema explícito de diferencias finitas sobre la rejilla toroidal de 200 × 200.
+2. **Idealización determinista:** sin ruido estocástico (salvo la semilla inicial o la intervención del usuario), ni bioquímica real, advección ni termodinámica microscópica.
+3. **Regímenes marginales:** la mitosis (F = 0.0367, k = 0.0649) está en el borde de la extinción de V; con semillas grandes (radio ≥ 8) se apaga. Por eso cada preajuste lleva su radio de semilla y hay un test de regresión.
+4. **Acotación numérica:** los campos se acotan a [0, 1] por estabilidad numérica, no por una ley física.
+5. **Hilo único:** todo se calcula de forma síncrona en el hilo principal; cargas altas o límites térmicos pueden bajar los FPS.
+
+## Desarrollo y pruebas
+
+```bash
+python3 -m http.server 8000     # abrir http://localhost:8000
+node --test tests/*.test.js              # tests del motor (Node >= 20, sin dependencias)
+```
+
+## Cómo citar
+
+`CITATION.cff` permite usar «Cite this repository» en GitHub. Cuando exista un DOI de Zenodo se añadirá aquí.
 
 ## Licencia
 
-Este proyecto se distribuye bajo la licencia **GNU Affero General Public License v3.0 o posterior** (`AGPL-3.0-or-later`). Consulta el archivo [LICENSE](LICENSE) para más detalles.
+Este proyecto se distribuye bajo la licencia **GNU Affero General Public License v3.0 o posterior** (`AGPL-3.0-or-later`). Consulta el archivo [LICENSE](LICENSE).
+
+© 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+
+**MagoPredator** SPAIN

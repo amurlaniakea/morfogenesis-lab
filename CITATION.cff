@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+title: "Emergence-Automata-Lab: interactive Gray-Scott reaction-diffusion laboratory"
+version: 0.2.0
+date-released: 2026-11-30
+url: "https://github.com/amurlaniakea/Emergence-Automata-Lab"
+license: "AGPL-3.0-or-later"
+repository-code: "https://github.com/amurlaniakea/Emergence-Automata-Lab"
+type: software
+keywords:
+  - gray-scott
+  - reaction-diffusion
+  - morphogenesis
+  - turing-patterns
+  - education
+  - visualization

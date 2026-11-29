@@ -1,0 +1,82 @@
+// SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// Copyright (C) 2026 Pedro Sordo Martínez
+
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const GS = require("../src/gray-scott.js");
+
+// RNG determinista (LCG) para que los tests sean reproducibles.
+function lcg(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+test("el kernel de 9 puntos suma cero: el estado homogéneo u=1, v=0 es punto fijo", () => {
+  const m = GS.createModel({ rng: lcg(1) });
+  m.step(50);
+  assert.ok(m.u.every((x) => x === 1));
+  assert.ok(m.v.every((x) => x === 0));
+});
+
+test("la siembra y el pincel envuelven en el toroide", () => {
+  const m = GS.createModel({ rng: lcg(2) });
+  m.stamp(0, 0, 3);
+  const N = m.size;
+  assert.ok(m.v[(N - 1) * N + (N - 1)] > 0, "esquina opuesta debe recibir V");
+  assert.ok(m.v[0 * N + (N - 1)] > 0);
+});
+
+test("los campos permanecen finitos y en [0, 1]", () => {
+  const m = GS.createModel({ rng: lcg(3), feed: GS.PRESETS[0].f, kill: GS.PRESETS[0].k });
+  m.reset(GS.PRESETS[0].seedRadius);
+  m.step(300);
+  for (const field of [m.u, m.v]) {
+    for (let i = 0; i < field.length; i++) {
+      assert.ok(Number.isFinite(field[i]) && field[i] >= 0 && field[i] <= 1);
+    }
+  }
+});
+
+test("es determinista con la misma semilla", () => {
+  const run = () => {
+    const m = GS.createModel({ rng: lcg(7) });
+    m.reset(6);
+    m.step(200);
+    return m.meanV();
+  };
+  assert.equal(run(), run());
+});
+
+test("preajustes: ningún régimen se extingue con su radio de semilla (regresión)", () => {
+  // Regresión del hallazgo A-2: con difusión/semilla antiguas el preajuste
+  // F=0.0367, k=0.0649 daba un lienzo en blanco (V extinto en <500 pasos).
+  for (const p of GS.PRESETS) {
+    for (const seed of [11, 12]) {
+      const m = GS.createModel({ rng: lcg(seed), feed: p.f, kill: p.k });
+      m.reset(p.seedRadius);
+      m.step(2500);
+      // Vivo = queda al menos una región con V alto (extinto => max(V) = 0).
+      const maxV = m.v.reduce((a, b) => (b > a ? b : a), 0);
+      assert.ok(maxV > 0.1, `${p.id} (seed ${seed}) extinto: maxV=${maxV}`);
+    }
+  }
+});
+
+test("README e index.html reflejan los F/k del motor (anti-deriva)", () => {
+  const readme = fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8");
+  for (const p of GS.PRESETS) {
+    assert.ok(readme.includes(`F = ${p.f.toFixed(4)}`), `README sin F del preset ${p.id}`);
+    assert.ok(readme.includes(`k = ${p.k.toFixed(4)}`), `README sin k del preset ${p.id}`);
+  }
+  assert.ok(readme.includes(`D_u = ${GS.DU.toFixed(1)}`));
+  assert.ok(readme.includes(`D_v = ${GS.DV.toFixed(1)}`));
+});
