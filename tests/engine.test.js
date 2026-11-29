@@ -80,3 +80,25 @@ test("README e index.html reflejan los F/k del motor (anti-deriva)", () => {
   assert.ok(readme.includes(`D_u = ${GS.DU.toFixed(1)}`));
   assert.ok(readme.includes(`D_v = ${GS.DV.toFixed(1)}`));
 });
+
+test("i18n: ES/EN/FR tienen las mismas claves y index.html solo usa claves existentes", () => {
+  const I = require("../src/i18n.js");
+  const ref = Object.keys(I.STRINGS.es).sort();
+  for (const l of I.LANGS) {
+    assert.deepEqual(Object.keys(I.STRINGS[l]).sort(), ref, `claves distintas en ${l}`);
+    for (const key of ref) assert.ok(I.STRINGS[l][key].length > 0, `${l}.${key} vacío`);
+  }
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const used = [...html.matchAll(/data-i18n(?:-html|-aria|-content)?="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(used.length > 15);
+  for (const key of used) assert.ok(ref.includes(key), `clave i18n inexistente: ${key}`);
+  for (const p of GS.PRESETS) assert.ok(ref.includes("preset." + p.id), `falta preset.${p.id}`);
+});
+
+test("i18n: detect respeta ?lang, preferencia guardada y navegador", () => {
+  const I = require("../src/i18n.js");
+  assert.equal(I.detect("?lang=fr", "en", "es-ES"), "fr");
+  assert.equal(I.detect("", "en", "fr-FR"), "en");
+  assert.equal(I.detect("", null, "fr-FR"), "fr");
+  assert.equal(I.detect("", null, "de-DE"), "es");
+});

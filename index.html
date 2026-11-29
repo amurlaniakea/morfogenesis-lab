@@ -8,10 +8,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Laboratorio interactivo de morfogénesis: reacción-difusión de Gray-Scott en 2D, sin dependencias, sobre un toroide de 200×200." />
+  <meta name="description" data-i18n-content="metaDesc" content="Laboratorio interactivo de morfogénesis: reacción-difusión de Gray-Scott en 2D, sin dependencias, sobre un toroide de 200×200." />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0a0c'/%3E%3Ccircle cx='5' cy='5' r='2.5' fill='%236366f1'/%3E%3Ccircle cx='11' cy='10' r='3.5' fill='%23a855f7'/%3E%3C/svg%3E" />
-  <title>Emergence-Automata-Lab — Modelo de Gray-Scott 2D</title>
+  <title data-i18n="pageTitle">morfogenesis-lab — Modelo de Gray-Scott 2D</title>
   <style>
     /* =========================================================================
        ESTÉTICA DE TERMINAL DE LABORATORIO OSCURO (0 DEPENDENCIAS EXTERNAS)
@@ -385,6 +385,10 @@
       gap: 6px;
     }
 
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-switch button { text-align: center; padding: 4px 9px; font-size: 0.72rem; }
+    .lang-switch button[aria-pressed="true"] { border-color: var(--accent-indigo); background: rgba(99, 102, 241, 0.22); }
+
     .sig b.g { color: #22c55e; }
     .sig b.r { color: #ef4444; }
     .lab-footer a { color: #a5b4fc; }
@@ -398,19 +402,20 @@
   <div class="lab-container">
     <p class="lema">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</p>
     <header class="lab-header">
-      <h1 class="lab-title">EMERGENCE-AUTOMATA-LAB // GRAY-SCOTT 2D</h1>
-      <span class="lab-tag">0-DEPS · TOROIDE 200×200 · LAPLACIANO 9 PUNTOS</span>
+      <h1 class="lab-title">MORFOGENESIS-LAB // GRAY-SCOTT 2D</h1>
+      <span class="lab-tag" data-i18n="tag">0-DEPS · TOROIDE 200×200 · LAPLACIANO 9 PUNTOS</span>
+      <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langLabel" aria-label="Idioma"></div>
     </header>
 
     <div id="errorBanner" class="error-banner" role="alert"></div>
 
     <main class="lab-workspace">
-      <section class="canvas-column panel" aria-label="Simulación bidimensional en espacio toroidal">
+      <section class="canvas-column panel" data-i18n-aria="canvasSection" aria-label="Simulación bidimensional en espacio toroidal">
         <div class="canvas-wrapper">
-          <canvas id="grayScottCanvas" width="200" height="200" role="img" aria-label="Campo de concentración V del modelo de Gray-Scott; arrastra para sembrar compuesto V"></canvas>
+          <canvas id="grayScottCanvas" width="200" height="200" role="img" data-i18n-aria="canvasAria" aria-label="Campo de concentración V del modelo de Gray-Scott; arrastra para sembrar compuesto V"></canvas>
         </div>
         <div class="canvas-caption">
-          <span>Arrastra para inyectar compuesto <strong>V</strong> (semilla viva)</span>
+          <span data-i18n-html="dragHint">Arrastra para inyectar compuesto <strong>V</strong> (semilla viva)</span>
           <span class="fps-readout" id="fpsReadout">FPS: -- | Paso: 0</span>
         </div>
         <div class="canvas-actions">
@@ -418,13 +423,13 @@
         </div>
       </section>
 
-      <section class="controls-column" aria-label="Parámetros y preajustes del modelo">
+      <section class="controls-column" data-i18n-aria="controlsSection" aria-label="Parámetros y preajustes del modelo">
         <div class="panel">
-          <h2 class="section-heading">Parámetros Cinéticos</h2>
+          <h2 class="section-heading" data-i18n="paramsHeading">Parámetros Cinéticos</h2>
           <div class="slider-group">
             <div class="slider-card">
               <div class="slider-top">
-                <label class="slider-label" for="feedSlider">Tasa de Alimentación (F)</label>
+                <label class="slider-label" for="feedSlider" data-i18n="feedLabel">Tasa de Alimentación (F)</label>
                 <span class="slider-value" id="feedValue">0.0545</span>
               </div>
               <input id="feedSlider" type="range" min="0.0100" max="0.0900" step="0.0001" value="0.0545" />
@@ -433,7 +438,7 @@
 
             <div class="slider-card">
               <div class="slider-top">
-                <label class="slider-label" for="killSlider">Tasa de Eliminación (k)</label>
+                <label class="slider-label" for="killSlider" data-i18n="killLabel">Tasa de Eliminación (k)</label>
                 <span class="slider-value" id="killValue">0.0620</span>
               </div>
               <input id="killSlider" type="range" min="0.0450" max="0.0700" step="0.0001" value="0.0620" />
@@ -443,21 +448,19 @@
         </div>
 
         <div class="panel">
-          <h2 class="section-heading">Preajustes de Turing (Presets)</h2>
+          <h2 class="section-heading" data-i18n="presetsHeading">Preajustes de Turing (Presets)</h2>
           <div class="presets-grid" id="presetsGrid"></div>
 
-          <button type="button" class="reset-btn" id="perturbResetBtn">
-            Perturbar / Resetear (U=1.0, V=0.0 + Semilla Aleatoria V)
-          </button>
+          <button type="button" class="reset-btn" id="perturbResetBtn" data-i18n="resetBtn">Perturbar / Resetear (U=1.0, V=0.0 + Semilla Aleatoria V)</button>
         </div>
       </section>
     </main>
 
     <details class="epistemic-box">
-      <summary>[+] Documentación Técnica, Honestidad Epistemológica y Límites de Hardware</summary>
+      <summary data-i18n="docSummary">[+] Documentación Técnica, Honestidad Epistemológica y Límites de Hardware</summary>
       <div class="doc-content">
-        <h3>1. Ecuaciones de diferencias finitas y operador de 9 puntos</h3>
-        <p>
+        <h3 data-i18n="doc1Title">1. Ecuaciones de diferencias finitas y operador de 9 puntos</h3>
+        <p data-i18n-html="doc1a">
           El modelo de reacción-difusión de Gray-Scott acopla dos campos escalares adimensionales <em>u(x,y,t)</em> y <em>v(x,y,t)</em> sobre una rejilla discreta de 200 × 200 celdas con paso temporal <em>Δt = 1.0</em> e integración explícita de Euler:
         </p>
         <div class="formula-block">
@@ -465,17 +468,17 @@
           ∂v/∂t = Dv · ∇²v + u·v² − (F + k)·v<br /><br />
           ∇²φ(x,y) = −1.0·φ(x,y) + 0.2·[φ(x±1,y) + φ(x,y±1)] + 0.05·[φ(x±1,y±1)]
         </div>
-        <p>
+        <p data-i18n-html="doc1b">
           Los coeficientes de difusión son <em>Du = 1.0</em> y <em>Dv = 0.5</em>, los de Karl Sims para este mismo kernel (que equivale a 0.3·∇², de modo que la difusión efectiva es 0.3·D). Las condiciones son periódicas (toroide) mediante aritmética modular. En cada fotograma se ejecutan 10 subpasos antes de renderizar a <code>ImageData</code>.
         </p>
 
-        <h3>2. Alcance y honestidad epistemológica</h3>
-        <p>
+        <h3 data-i18n="doc2Title">2. Alcance y honestidad epistemológica</h3>
+        <p data-i18n-html="doc2">
           Este simulador es una <strong>idealización matemática determinista</strong> en espacio y tiempo discretos. No incluye ruido estocástico macroscópico (salvo la semilla inicial aleatoria o la perturbación manual), ni bioquímica celular real, transporte advectivo, geometría tridimensional ni fluctuaciones térmicas. Los nombres de los preajustes describen la morfología observada y son analogías ilustrativas. Algunos regímenes son marginales: la mitosis (F=0.0367, k=0.0649) se extingue con semillas grandes, por eso cada preajuste usa su propio radio de semilla. Los valores se acotan a [0, 1] por estabilidad numérica, no por una ley física.
         </p>
 
-        <h3>3. Límites físicos y de hardware en JavaScript plano</h3>
-        <p>
+        <h3 data-i18n="doc3Title">3. Límites físicos y de hardware en JavaScript plano</h3>
+        <p data-i18n-html="doc3">
           La integración corre de forma <strong>síncrona en un único hilo</strong> (hilo principal del navegador) con <code>Float32Array</code>, sin WebGL ni Web Workers. Cada fotograma hace 10 × 200 × 200 = 400 000 evaluaciones del stencil de 9 puntos más la reacción cúbica. Si el equipo sufre estrangulamiento térmico, ahorro de energía o carga en otras pestañas, el tiempo por fotograma puede superar los 16.67 ms (60 Hz) y bajar los FPS. Aumentar la resolución o los subpasos bloqueará la interfaz.
         </p>
       </div>
@@ -483,11 +486,12 @@
 
     <footer class="lab-footer">
       <div class="sig"><b class="g">MagoPredator</b> <b class="r">SPAIN</b></div>
-      <div>© 2026 Pedro Sordo Martínez · AGPL-3.0-or-later · <a href="https://github.com/amurlaniakea/Emergence-Automata-Lab">código fuente</a></div>
+      <div>© 2026 Pedro Sordo Martínez · AGPL-3.0-or-later · <a href="https://github.com/amurlaniakea/morfogenesis-lab"><span data-i18n="source">código fuente</span></a></div>
     </footer>
   </div>
 
   <script src="src/gray-scott.js"></script>
+  <script src="src/i18n.js"></script>
   <script>
     (function () {
       "use strict";
@@ -495,12 +499,13 @@
       const GRID_SIZE = 200;
       const SUB_STEPS = 10;
       const PAINT_RADIUS = 5;
-      const PRESET_LABELS = {
-        coral: "Coral/Laberinto",
-        mitosis: "Mitosis/Puntos",
-        agujeros: "Agujeros",
-        laberinto: "Laberinto fino"
-      };
+      // Idioma de la interfaz (textos en src/i18n.js)
+      const langSwitch = document.getElementById("langSwitch");
+      let lang = "es";
+      function t(key) {
+        const table = window.MorfoI18n && window.MorfoI18n.STRINGS[lang];
+        return table && table[key] !== undefined ? table[key] : key;
+      }
 
       const canvas = document.getElementById("grayScottCanvas");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -519,11 +524,12 @@
 
       function reportError(err) {
         errorBanner.style.display = "block";
-        errorBanner.textContent = "Error en simulación: " + (err && err.message ? err.message : String(err));
+        errorBanner.textContent = t("errPrefix") + (err && err.message ? err.message : String(err));
       }
 
-      if (!window.GrayScott) {
-        reportError(new Error("no se pudo cargar src/gray-scott.js"));
+      if (!window.GrayScott || !window.MorfoI18n) {
+        errorBanner.style.display = "block";
+        errorBanner.textContent = "Error: src/gray-scott.js / src/i18n.js";
         return;
       }
 
@@ -574,13 +580,14 @@
         btn.type = "button";
         btn.className = "preset-btn";
         btn.dataset.id = p.id;
-        const t = document.createElement("span");
-        t.className = "preset-title";
-        t.textContent = PRESET_LABELS[p.id] || p.id;
+        const titleEl = document.createElement("span");
+        titleEl.className = "preset-title";
+        titleEl.dataset.presetId = p.id;
+        titleEl.textContent = t("preset." + p.id);
         const q = document.createElement("span");
         q.className = "preset-params";
         q.textContent = "F=" + p.f.toFixed(4) + " · k=" + p.k.toFixed(4);
-        btn.appendChild(t);
+        btn.appendChild(titleEl);
         btn.appendChild(q);
         btn.addEventListener("click", function () {
           activePreset = p;
@@ -621,7 +628,7 @@
 
       function setPaused(value) {
         paused = value;
-        pauseBtn.textContent = paused ? "Reanudar" : "Pausar";
+        pauseBtn.textContent = paused ? t("resume") : t("pause");
         pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
       }
       pauseBtn.addEventListener("click", function () { setPaused(!paused); });
@@ -673,6 +680,30 @@
       canvas.addEventListener("pointerup", stopPainting);
       canvas.addEventListener("pointercancel", stopPainting);
 
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+        document.querySelectorAll("[data-i18n-content]").forEach(function (el) { el.setAttribute("content", t(el.dataset.i18nContent)); });
+        document.querySelectorAll("[data-preset-id]").forEach(function (el) { el.textContent = t("preset." + el.dataset.presetId); });
+        setPaused(paused);
+        Array.prototype.forEach.call(langSwitch.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+        });
+        try { window.localStorage.setItem("morfo-lang", lang); } catch (e) { /* almacenamiento no disponible */ }
+      }
+
+      window.MorfoI18n.LANGS.forEach(function (code) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.lang = code;
+        b.textContent = code.toUpperCase();
+        b.addEventListener("click", function () { applyLang(code); });
+        langSwitch.appendChild(b);
+      });
+
       // Bucle principal
       let frames = 0;
       let lastSample = performance.now();
@@ -694,7 +725,7 @@
             lastSample = now;
             frames = 0;
           }
-          fpsReadout.textContent = "FPS: " + (paused ? "pausa" : fps) + " | Paso: " + model.steps;
+          fpsReadout.textContent = t("fps") + ": " + (paused ? t("paused") : fps) + " | " + t("step") + ": " + model.steps;
         } catch (err) {
           reportError(err);
           return;
@@ -709,7 +740,9 @@
         model.reset(activePreset.seedRadius);
         model.step(20);
         renderFrame();
-        setPaused(paused);
+        let stored = null;
+        try { stored = window.localStorage.getItem("morfo-lang"); } catch (e) { /* ignorar */ }
+        applyLang(window.MorfoI18n.detect(window.location.search, stored, navigator.language));
         window.requestAnimationFrame(loop);
       } catch (err) {
         reportError(err);

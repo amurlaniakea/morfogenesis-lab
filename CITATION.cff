@@ -3,12 +3,12 @@ message: "If you use this software, please cite it as below."
 authors:
   - family-names: "Sordo Martínez"
     given-names: "Pedro"
-title: "Emergence-Automata-Lab: interactive Gray-Scott reaction-diffusion laboratory"
+title: "morfogenesis-lab: interactive Gray-Scott reaction-diffusion laboratory"
 version: 0.2.0
 date-released: 2026-11-30
-url: "https://github.com/amurlaniakea/Emergence-Automata-Lab"
+url: "https://github.com/amurlaniakea/morfogenesis-lab"
 license: "AGPL-3.0-or-later"
-repository-code: "https://github.com/amurlaniakea/Emergence-Automata-Lab"
+repository-code: "https://github.com/amurlaniakea/morfogenesis-lab"
 type: software
 keywords:
   - gray-scott

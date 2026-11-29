@@ -1,8 +1,10 @@
-# Emergence-Automata-Lab
+# morfogenesis-lab
+
+[Español](README.md) · [English](README.en.md) · [Français](README.fr.md)
 
 > «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
 
-[🌐 Ver en vivo en GitHub Pages](https://amurlaniakea.github.io/Emergence-Automata-Lab/)
+[🌐 Ver en vivo en GitHub Pages](https://amurlaniakea.github.io/morfogenesis-lab/)
 
 Laboratorio interactivo de **morfogénesis y sistemas fuera del equilibrio** basado en un solucionador numérico por diferencias finitas en 2D del modelo de reacción-difusión de **Gray-Scott**, construido con **0 dependencias externas** (HTML5, CSS3 nativo y JavaScript plano).
 
@@ -16,7 +18,7 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k) v$$
 
 - **Operador Laplaciano ($\nabla^2$):** convolución discreta con un **kernel de 9 puntos** (centro $-1.0$, vecinos ortogonales $+0.2$, diagonales $+0.05$) e integración explícita de Euler ($\Delta t = 1.0$). Es el kernel de [Karl Sims](https://karlsims.com/rd.html) y equivale a $0.3\,\nabla^2$ (Laplaciano isótropo de 9 puntos), así que la difusión efectiva por paso es $0.3\,D$.
 - **Difusión:** D_u = 1.0 y D_v = 0.5 (valores de Karl Sims para este kernel).
-- **Estructura del código:** el motor numérico vive en [`src/gray-scott.js`](src/gray-scott.js) (sin DOM, usable desde Node y desde el navegador) y la interfaz en [`index.html`](index.html).
+- **Estructura del código:** el motor numérico vive en [`src/gray-scott.js`](src/gray-scott.js) (sin DOM, usable desde Node y desde el navegador), los textos en español, inglés y francés en [`src/i18n.js`](src/i18n.js) y la interfaz en [`index.html`](index.html).
 - **Rendimiento en CPU sin dependencias:** rejilla de **200 × 200** celdas en `Float32Array` (intercambio de buffers sin reasignaciones), mostrada a **450 × 450** píxeles con `image-rendering: pixelated`, con **10 subpasos** por ciclo de `requestAnimationFrame`.
 
 ## Interfaz y controles
@@ -34,6 +36,7 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k) v$$
   Los nombres describen la morfología observada en simulación; son analogías ilustrativas, no una clasificación formal.
 - **Perturbar / Resetear:** restablece $U = 1.0$, $V = 0.0$ e inyecta una semilla central aleatoria de $V$.
 - **Siembra interactiva:** clic y arrastre sobre el lienzo para inyectar $V$ en tiempo real.
+- **Idioma:** selector ES / EN / FR (por defecto el del navegador; también `?lang=fr`).
 - **Pausar / Reanudar:** arranca en pausa si el sistema pide `prefers-reduced-motion`.
 
 ## Honestidad epistemológica y límites de hardware
