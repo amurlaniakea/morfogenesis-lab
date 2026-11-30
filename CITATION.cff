@@ -5,6 +5,7 @@ authors:
     given-names: "Pedro"
 title: "morfogenesis-lab: interactive Gray-Scott reaction-diffusion laboratory"
 version: 0.2.0
+doi: 10.5281/zenodo.24671038
 date-released: 2026-11-30
 url: "https://github.com/amurlaniakea/morfogenesis-lab"
 license: "AGPL-3.0-or-later"

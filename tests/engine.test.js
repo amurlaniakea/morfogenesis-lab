@@ -135,3 +135,12 @@ test("la imagen de verificación del README existe", () => {
     assert.ok(txt.includes("docs/montaje-actual-vs-propuesto.png"), `${f} no referencia la imagen`);
   }
 });
+
+test("el DOI de Zenodo es el mismo en CITATION.cff y en los tres README", () => {
+  const DOI = "10.5281/zenodo.24671038";
+  const root = path.join(__dirname, "..");
+  assert.ok(fs.readFileSync(path.join(root, "CITATION.cff"), "utf8").includes(`doi: ${DOI}`));
+  for (const f of ["README.md", "README.en.md", "README.fr.md"]) {
+    assert.ok(fs.readFileSync(path.join(root, f), "utf8").includes(`https://doi.org/${DOI}`), `${f} sin DOI`);
+  }
+});

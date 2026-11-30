@@ -6,6 +6,8 @@
 
 [🌐 Démo en ligne sur GitHub Pages](https://amurlaniakea.github.io/morfogenesis-lab/)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24671038.svg)](https://doi.org/10.5281/zenodo.24671038)
+
 **Laboratoire interactif de morphogenèse** fondé sur un solveur 2D aux différences finies du modèle de réaction-diffusion de **Gray-Scott**, **sans aucune dépendance externe** (HTML5, CSS natif et JavaScript pur), sur un tore (300 × 300 cellules par défaut ; 200 / 400 au choix).
 
 ## Modèle
@@ -32,6 +34,10 @@ Idéalisation déterministe : ni bruit stochastique, ni biochimie réelle, ni ad
 python3 -m http.server 8000     # ouvrir http://localhost:8000
 node --test tests/*.test.js     # tests du moteur (Node >= 20, sans dépendances)
 ```
+
+## Citer
+
+La version v0.2.0 est archivée sur Zenodo : [10.5281/zenodo.24671038](https://doi.org/10.5281/zenodo.24671038). `CITATION.cff` active «Cite this repository» sur GitHub ; une entrée BibTeX figure dans [README.md](README.md#cómo-citar).
 
 ## Licence
 

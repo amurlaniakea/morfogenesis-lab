@@ -6,6 +6,8 @@
 
 [🌐 Ver en vivo en GitHub Pages](https://amurlaniakea.github.io/morfogenesis-lab/)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24671038.svg)](https://doi.org/10.5281/zenodo.24671038)
+
 Laboratorio interactivo de **morfogénesis y sistemas fuera del equilibrio** basado en un solucionador numérico por diferencias finitas en 2D del modelo de reacción-difusión de **Gray-Scott**, construido con **0 dependencias externas** (HTML5, CSS3 nativo y JavaScript plano).
 
 ## Arquitectura y modelo matemático
@@ -69,7 +71,19 @@ node --test tests/*.test.js              # tests del motor (Node >= 20, sin depe
 
 ## Cómo citar
 
-`CITATION.cff` permite usar «Cite this repository» en GitHub. Cuando exista un DOI de Zenodo se añadirá aquí.
+`CITATION.cff` permite usar «Cite this repository» en GitHub. La versión v0.2.0 está archivada en Zenodo con DOI [10.5281/zenodo.24671038](https://doi.org/10.5281/zenodo.24671038).
+
+```bibtex
+@software{sordo_martinez_morfogenesis_lab_2026,
+  author  = {Sordo Mart{\'i}nez, Pedro},
+  title   = {morfogenesis-lab: interactive Gray-Scott reaction-diffusion laboratory},
+  year    = {2026},
+  version = {v0.2.0},
+  doi     = {10.5281/zenodo.24671038},
+  url     = {https://doi.org/10.5281/zenodo.24671038},
+  license = {AGPL-3.0-or-later}
+}
+```
 
 ## Licencia
 
