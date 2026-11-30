@@ -6,7 +6,7 @@
 
 [🌐 Live demo on GitHub Pages](https://amurlaniakea.github.io/morfogenesis-lab/)
 
-Interactive **morphogenesis lab** built on a 2D finite-difference solver of the **Gray-Scott** reaction-diffusion model, with **zero external dependencies** (HTML5, native CSS and plain JavaScript), on a 200 × 200 torus.
+Interactive **morphogenesis lab** built on a 2D finite-difference solver of the **Gray-Scott** reaction-diffusion model, with **zero external dependencies** (HTML5, native CSS and plain JavaScript), on a torus (300 × 300 cells by default; 200 / 400 selectable).
 
 ## Model
 
@@ -14,7 +14,13 @@ $$\partial_t u = D_u \nabla^2 u - u v^2 + F(1 - u), \qquad \partial_t v = D_v \n
 
 - 9-point kernel (centre −1.0, orthogonal +0.2, diagonal +0.05) by [Karl Sims](https://karlsims.com/rd.html), equal to 0.3·∇²; explicit Euler with Δt = 1.0; D_u = 1.0, D_v = 0.5.
 - Engine in [`src/gray-scott.js`](src/gray-scott.js) (no DOM, works in Node and browsers), UI strings in [`src/i18n.js`](src/i18n.js), interface in [`index.html`](index.html).
-- Four presets (coral/maze, mitosis/spots, holes, fine maze), live seeding by dragging, pause, ES/EN/FR language switch (`?lang=en`).
+- Four presets (coral/maze, mitosis/spots, holes, fine maze), live seeding by dragging, pause, ES/EN/FR language switch (`?lang=en`), line thickness (fine / medium / thick = 400 / 300 / 200 cells per side) and five colour palettes.
+
+## Check against the starting configuration
+
+![Top row: original configuration; bottom row: this repo](docs/montaje-actual-vs-propuesto.png)
+
+Same engine, 15,000 steps, random seed 42, 200 × 200 grid. In the image, **ACTUAL** (top row) is the configuration this project started from (D_u = 0.2097, D_v = 0.1050, seed radius 11) and **PROPUESTO** (bottom row) is this repo's (D_u = 1.0, D_v = 0.5, seed radius 6). Columns: Coral/Maze, Mitosis/Spots, Holes, Fine maze. The original diffusion gives pixel-scale patterns with grid artefacts, and mitosis (F = 0.0367, k = 0.0649) died out, leaving a blank canvas (top row, second column). The default grid is now 300 × 300, which shows the same regimes with thinner lines.
 
 ## Honest limits
 

@@ -6,7 +6,7 @@
 
 [🌐 Démo en ligne sur GitHub Pages](https://amurlaniakea.github.io/morfogenesis-lab/)
 
-**Laboratoire interactif de morphogenèse** fondé sur un solveur 2D aux différences finies du modèle de réaction-diffusion de **Gray-Scott**, **sans aucune dépendance externe** (HTML5, CSS natif et JavaScript pur), sur un tore de 200 × 200.
+**Laboratoire interactif de morphogenèse** fondé sur un solveur 2D aux différences finies du modèle de réaction-diffusion de **Gray-Scott**, **sans aucune dépendance externe** (HTML5, CSS natif et JavaScript pur), sur un tore (300 × 300 cellules par défaut ; 200 / 400 au choix).
 
 ## Modèle
 
@@ -14,7 +14,13 @@ $$\partial_t u = D_u \nabla^2 u - u v^2 + F(1 - u), \qquad \partial_t v = D_v \n
 
 - Noyau à 9 points (centre −1.0, orthogonaux +0.2, diagonaux +0.05) de [Karl Sims](https://karlsims.com/rd.html), égal à 0.3·∇² ; Euler explicite avec Δt = 1.0 ; D_u = 1.0, D_v = 0.5.
 - Moteur dans [`src/gray-scott.js`](src/gray-scott.js) (sans DOM, utilisable avec Node et les navigateurs), textes de l'interface dans [`src/i18n.js`](src/i18n.js), interface dans [`index.html`](index.html).
-- Quatre préréglages (corail/labyrinthe, mitose/points, trous, labyrinthe fin), semis en direct par glisser-déposer, pause, sélecteur de langue ES/EN/FR (`?lang=fr`).
+- Quatre préréglages (corail/labyrinthe, mitose/points, trous, labyrinthe fin), semis en direct par glisser-déposer, pause, sélecteur de langue ES/EN/FR (`?lang=fr`), épaisseur des traits (fin / moyen / épais = 400 / 300 / 200 cellules de côté) et cinq palettes de couleurs.
+
+## Vérification par rapport à la configuration de départ
+
+![Rangée du haut : configuration d'origine ; rangée du bas : celle de ce dépôt](docs/montaje-actual-vs-propuesto.png)
+
+Même moteur, 15 000 pas, graine aléatoire 42, grille 200 × 200. Sur l'image, **ACTUAL** (rangée du haut) est la configuration dont est parti ce projet (D_u = 0.2097, D_v = 0.1050, rayon de graine 11) et **PROPUESTO** (rangée du bas) celle de ce dépôt (D_u = 1.0, D_v = 0.5, rayon de graine 6). Colonnes : Corail/Labyrinthe, Mitose/Points, Trous, Labyrinthe fin. La diffusion d'origine donne des motifs à l'échelle du pixel avec des artefacts de grille, et la mitose (F = 0.0367, k = 0.0649) s'éteignait, laissant un canevas vide (rangée du haut, deuxième colonne). La grille par défaut est désormais 300 × 300, qui montre les mêmes régimes avec des traits plus fins.
 
 ## Limites assumées
 

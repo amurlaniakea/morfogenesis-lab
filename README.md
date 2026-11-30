@@ -19,7 +19,7 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k) v$$
 - **Operador Laplaciano ($\nabla^2$):** convolución discreta con un **kernel de 9 puntos** (centro $-1.0$, vecinos ortogonales $+0.2$, diagonales $+0.05$) e integración explícita de Euler ($\Delta t = 1.0$). Es el kernel de [Karl Sims](https://karlsims.com/rd.html) y equivale a $0.3\,\nabla^2$ (Laplaciano isótropo de 9 puntos), así que la difusión efectiva por paso es $0.3\,D$.
 - **Difusión:** D_u = 1.0 y D_v = 0.5 (valores de Karl Sims para este kernel).
 - **Estructura del código:** el motor numérico vive en [`src/gray-scott.js`](src/gray-scott.js) (sin DOM, usable desde Node y desde el navegador), los textos en español, inglés y francés en [`src/i18n.js`](src/i18n.js) y la interfaz en [`index.html`](index.html).
-- **Rendimiento en CPU sin dependencias:** rejilla de **200 × 200** celdas en `Float32Array` (intercambio de buffers sin reasignaciones), mostrada a **450 × 450** píxeles con `image-rendering: pixelated`, con **10 subpasos** por ciclo de `requestAnimationFrame`.
+- **Rendimiento en CPU sin dependencias:** rejilla de **300 × 300** celdas por defecto (200 / 300 / 400 según el grosor de línea elegido) en `Float32Array` (intercambio de buffers sin reasignaciones), mostrada a **450 × 450** píxeles con `image-rendering: pixelated`, con **10 subpasos** por ciclo de `requestAnimationFrame`.
 
 ## Interfaz y controles
 
@@ -36,12 +36,25 @@ $$\frac{\partial v}{\partial t} = D_v \nabla^2 v + u v^2 - (F + k) v$$
   Los nombres describen la morfología observada en simulación; son analogías ilustrativas, no una clasificación formal.
 - **Perturbar / Resetear:** restablece $U = 1.0$, $V = 0.0$ e inyecta una semilla central aleatoria de $V$.
 - **Siembra interactiva:** clic y arrastre sobre el lienzo para inyectar $V$ en tiempo real.
+- **Grosor de línea:** fino (400 × 400), medio (300 × 300, por defecto) o grueso (200 × 200). La física está en celdas: más celdas en el mismo lienzo dan trazos más finos en pantalla (el grosor fino exige más CPU).
+- **Paleta:** Neón, Fuego, Océano, Grises y Biosfera. El contraste usa un realce *smoothstep* sobre V para bordes nítidos.
 - **Idioma:** selector ES / EN / FR (por defecto el del navegador; también `?lang=fr`).
 - **Pausar / Reanudar:** arranca en pausa si el sistema pide `prefers-reduced-motion`.
 
+## Verificación frente a la configuración de partida
+
+![Fila superior: configuración original; fila inferior: la de este repo](docs/montaje-actual-vs-propuesto.png)
+
+Mismo motor, 15 000 pasos, semilla aleatoria 42, rejilla 200 × 200. En la imagen, **ACTUAL** (fila superior) es la configuración de la que partió este proyecto (D_u = 0.2097, D_v = 0.1050 y semilla de radio 11) y **PROPUESTO** (fila inferior) es la de este repo (D_u = 1.0, D_v = 0.5 y semilla de radio 6). Columnas: Coral/Laberinto, Mitosis/Puntos, Agujeros y Laberinto fino.
+
+- Con la difusión original los patrones salen a escala de píxel y con artefactos de rejilla.
+- La mitosis (F = 0.0367, k = 0.0649) se extinguía y dejaba el lienzo en blanco (segunda columna, fila superior).
+
+Las capturas se hicieron con la rejilla de 200 × 200; el valor por defecto actual (300 × 300) muestra los mismos regímenes con trazos más finos.
+
 ## Honestidad epistemológica y límites de hardware
 
-1. **Ecuaciones discretas:** esquema explícito de diferencias finitas sobre la rejilla toroidal de 200 × 200.
+1. **Ecuaciones discretas:** esquema explícito de diferencias finitas sobre la rejilla toroidal (300 × 300 por defecto).
 2. **Idealización determinista:** sin ruido estocástico (salvo la semilla inicial o la intervención del usuario), ni bioquímica real, advección ni termodinámica microscópica.
 3. **Regímenes marginales:** la mitosis (F = 0.0367, k = 0.0649) está en el borde de la extinción de V; con semillas grandes (radio ≥ 8) se apaga. Por eso cada preajuste lleva su radio de semilla y hay un test de regresión.
 4. **Acotación numérica:** los campos se acotan a [0, 1] por estabilidad numérica, no por una ley física.

@@ -8,7 +8,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" data-i18n-content="metaDesc" content="Laboratorio interactivo de morfogénesis: reacción-difusión de Gray-Scott en 2D, sin dependencias, sobre un toroide de 200×200." />
+  <meta name="description" data-i18n-content="metaDesc" content="Laboratorio interactivo de morfogénesis: reacción-difusión de Gray-Scott en 2D, sin dependencias, sobre un toroide (200 a 400 celdas de lado)." />
   <meta name="theme-color" content="#0a0a0c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0a0c'/%3E%3Ccircle cx='5' cy='5' r='2.5' fill='%236366f1'/%3E%3Ccircle cx='11' cy='10' r='3.5' fill='%23a855f7'/%3E%3C/svg%3E" />
   <title data-i18n="pageTitle">morfogenesis-lab — Modelo de Gray-Scott 2D</title>
@@ -108,7 +108,7 @@
       padding: 16px;
     }
 
-    /* Lienzo toroidal escalado a 450x450 con píxeles nítidos */
+    /* Lienzo toroidal escalado a 450x450 con píxeles nítidos (la rejilla va de 200 a 400 celdas) */
     .canvas-column {
       display: flex;
       flex-direction: column;
@@ -389,6 +389,13 @@
     .lang-switch button { text-align: center; padding: 4px 9px; font-size: 0.72rem; }
     .lang-switch button[aria-pressed="true"] { border-color: var(--accent-indigo); background: rgba(99, 102, 241, 0.22); }
 
+    .appearance-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .appearance-row:last-child { margin-bottom: 0; }
+    .res-label { font-size: 0.72rem; color: var(--text-dim); }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg button { text-align: center; padding: 6px 10px; font-size: 0.72rem; }
+    .seg button[aria-pressed="true"] { border-color: var(--accent-indigo); background: rgba(99, 102, 241, 0.22); }
+
     .sig b.g { color: #22c55e; }
     .sig b.r { color: #ef4444; }
     .lab-footer a { color: #a5b4fc; }
@@ -403,7 +410,7 @@
     <p class="lema">«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»</p>
     <header class="lab-header">
       <h1 class="lab-title">MORFOGENESIS-LAB // GRAY-SCOTT 2D</h1>
-      <span class="lab-tag" data-i18n="tag">0-DEPS · TOROIDE 200×200 · LAPLACIANO 9 PUNTOS</span>
+      <span class="lab-tag" data-i18n="tag">0-DEPS · TOROIDE · LAPLACIANO 9 PUNTOS</span>
       <div class="lang-switch" id="langSwitch" role="group" data-i18n-aria="langLabel" aria-label="Idioma"></div>
     </header>
 
@@ -412,7 +419,7 @@
     <main class="lab-workspace">
       <section class="canvas-column panel" data-i18n-aria="canvasSection" aria-label="Simulación bidimensional en espacio toroidal">
         <div class="canvas-wrapper">
-          <canvas id="grayScottCanvas" width="200" height="200" role="img" data-i18n-aria="canvasAria" aria-label="Campo de concentración V del modelo de Gray-Scott; arrastra para sembrar compuesto V"></canvas>
+          <canvas id="grayScottCanvas" width="300" height="300" role="img" data-i18n-aria="canvasAria" aria-label="Campo de concentración V del modelo de Gray-Scott; arrastra para sembrar compuesto V"></canvas>
         </div>
         <div class="canvas-caption">
           <span data-i18n-html="dragHint">Arrastra para inyectar compuesto <strong>V</strong> (semilla viva)</span>
@@ -453,6 +460,18 @@
 
           <button type="button" class="reset-btn" id="perturbResetBtn" data-i18n="resetBtn">Perturbar / Resetear (U=1.0, V=0.0 + Semilla Aleatoria V)</button>
         </div>
+
+        <div class="panel">
+          <h2 class="section-heading" data-i18n="appearanceHeading">Apariencia</h2>
+          <div class="appearance-row">
+            <span class="res-label" data-i18n="thickLabel">Grosor de línea</span>
+            <div class="seg" id="thickSwitch" role="group" data-i18n-aria="thickLabel" aria-label="Grosor de línea"></div>
+          </div>
+          <div class="appearance-row">
+            <span class="res-label" data-i18n="paletteLabel">Paleta</span>
+            <div class="seg" id="paletteSwitch" role="group" data-i18n-aria="paletteLabel" aria-label="Paleta"></div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -461,7 +480,7 @@
       <div class="doc-content">
         <h3 data-i18n="doc1Title">1. Ecuaciones de diferencias finitas y operador de 9 puntos</h3>
         <p data-i18n-html="doc1a">
-          El modelo de reacción-difusión de Gray-Scott acopla dos campos escalares adimensionales <em>u(x,y,t)</em> y <em>v(x,y,t)</em> sobre una rejilla discreta de 200 × 200 celdas con paso temporal <em>Δt = 1.0</em> e integración explícita de Euler:
+          El modelo de reacción-difusión de Gray-Scott acopla dos campos escalares adimensionales <em>u(x,y,t)</em> y <em>v(x,y,t)</em> sobre una rejilla discreta de N × N celdas (300 × 300 por defecto) con paso temporal <em>Δt = 1.0</em> e integración explícita de Euler:
         </p>
         <div class="formula-block">
           ∂u/∂t = Du · ∇²u − u·v² + F·(1 − u)<br />
@@ -479,7 +498,7 @@
 
         <h3 data-i18n="doc3Title">3. Límites físicos y de hardware en JavaScript plano</h3>
         <p data-i18n-html="doc3">
-          La integración corre de forma <strong>síncrona en un único hilo</strong> (hilo principal del navegador) con <code>Float32Array</code>, sin WebGL ni Web Workers. Cada fotograma hace 10 × 200 × 200 = 400 000 evaluaciones del stencil de 9 puntos más la reacción cúbica. Si el equipo sufre estrangulamiento térmico, ahorro de energía o carga en otras pestañas, el tiempo por fotograma puede superar los 16.67 ms (60 Hz) y bajar los FPS. Aumentar la resolución o los subpasos bloqueará la interfaz.
+          La integración corre de forma <strong>síncrona en un único hilo</strong> (hilo principal del navegador) con <code>Float32Array</code>, sin WebGL ni Web Workers. Cada fotograma hace 10 × N × N evaluaciones del stencil de 9 puntos más la reacción cúbica (900 000 con 300 × 300). Si el equipo sufre estrangulamiento térmico, ahorro de energía o carga en otras pestañas, el tiempo por fotograma puede superar los 16.67 ms (60 Hz) y bajar los FPS. Un grosor más fino (más celdas) o más subpasos pueden bloquear la interfaz; si pasa, elige un grosor mayor.
         </p>
       </div>
     </details>
@@ -496,9 +515,13 @@
     (function () {
       "use strict";
 
-      const GRID_SIZE = 200;
+      // Grosor de línea = tamaño de rejilla: la física está en celdas, así que más
+      // celdas en el mismo lienzo dan trazos más finos en pantalla.
+      const THICKNESS = [{ id: "fine", n: 400 }, { id: "medium", n: 300 }, { id: "thick", n: 200 }];
+      const BASE_SIZE = 200;
+      let gridSize = 300;
       const SUB_STEPS = 10;
-      const PAINT_RADIUS = 5;
+      function paintRadius() { return Math.round(5 * gridSize / BASE_SIZE); }
       // Idioma de la interfaz (textos en src/i18n.js)
       const langSwitch = document.getElementById("langSwitch");
       let lang = "es";
@@ -509,8 +532,8 @@
 
       const canvas = document.getElementById("grayScottCanvas");
       const ctx = canvas.getContext("2d", { alpha: false });
-      const imageData = ctx.createImageData(GRID_SIZE, GRID_SIZE);
-      const rgbaPixels = imageData.data;
+      let imageData = ctx.createImageData(gridSize, gridSize);
+      let rgbaPixels = imageData.data;
 
       const feedSlider = document.getElementById("feedSlider");
       const killSlider = document.getElementById("killSlider");
@@ -534,37 +557,46 @@
       }
 
       const GS = window.GrayScott;
-      const model = GS.createModel({ size: GRID_SIZE });
+      let model = GS.createModel({ size: gridSize });
       let activePreset = GS.PRESETS[0];
       let paused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let isPainting = false;
       let lastPointerCell = null;
 
-      // Tabla de colores precalculada (256 entradas RGB): negro -> índigo -> violeta
-      const paletteRGB = (function () {
+      // Paletas: paradas de color [r, g, b] de v bajo (fondo) a v alto (patrón)
+      const PALETTES = {
+        neon: [[10, 10, 12], [99, 102, 241], [216, 110, 255]],
+        fire: [[12, 6, 6], [190, 40, 10], [255, 214, 90]],
+        ocean: [[4, 10, 18], [14, 116, 144], [165, 243, 252]],
+        gray: [[0, 0, 0], [255, 255, 255]],
+        bio: [[6, 12, 8], [22, 163, 74], [196, 244, 110]]
+      };
+      const PALETTE_IDS = Object.keys(PALETTES);
+
+      // Tabla de colores precalculada (256 entradas RGB) por interpolación lineal entre paradas
+      function buildLut(stops) {
         const lut = new Uint8ClampedArray(256 * 3);
+        const seg = stops.length - 1;
         for (let i = 0; i < 256; i++) {
-          const s = Math.pow(i / 255, 0.78);
-          let r, g, b;
-          if (s < 0.5) {
-            const l = s * 2.0;
-            r = 10 + l * 89; g = 10 + l * 92; b = 12 + l * 229;
-          } else {
-            const l = (s - 0.5) * 2.0;
-            r = 99 + l * 117; g = 102 + l * 8; b = 241 + l * 14;
+          const pos = (i / 255) * seg;
+          const a = Math.min(seg - 1, Math.floor(pos));
+          const f = pos - a;
+          for (let c = 0; c < 3; c++) {
+            lut[i * 3 + c] = Math.round(stops[a][c] + (stops[a + 1][c] - stops[a][c]) * f);
           }
-          lut[i * 3] = Math.round(r);
-          lut[i * 3 + 1] = Math.round(g);
-          lut[i * 3 + 2] = Math.round(b);
         }
         return lut;
-      })();
+      }
+      let paletteId = "neon";
+      let paletteRGB = buildLut(PALETTES[paletteId]);
 
+      // Realce de contraste: smoothstep sobre V para bordes nítidos (sin halo difuso)
       function renderFrame() {
         const v = model.v;
         for (let i = 0; i < v.length; i++) {
-          const vNorm = Math.min(1.0, Math.max(0.0, v[i] * 2.85));
-          const off = Math.floor(vNorm * 255) * 3;
+          let x = (v[i] - 0.06) / 0.24;
+          x = x < 0 ? 0 : x > 1 ? 1 : x;
+          const off = Math.floor(x * x * (3 - 2 * x) * 255) * 3;
           const p = i * 4;
           rgbaPixels[p] = paletteRGB[off];
           rgbaPixels[p + 1] = paletteRGB[off + 1];
@@ -637,11 +669,11 @@
       function clientToGridCell(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) {
-          return { gx: GRID_SIZE >> 1, gy: GRID_SIZE >> 1 };
+          return { gx: gridSize >> 1, gy: gridSize >> 1 };
         }
         const nx = Math.max(0, Math.min(0.999999, (clientX - rect.left) / rect.width));
         const ny = Math.max(0, Math.min(0.999999, (clientY - rect.top) / rect.height));
-        return { gx: Math.floor(nx * GRID_SIZE), gy: Math.floor(ny * GRID_SIZE) };
+        return { gx: Math.floor(nx * gridSize), gy: Math.floor(ny * gridSize) };
       }
 
       function stampLine(a, b) {
@@ -650,7 +682,7 @@
         const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy)));
         for (let i = 0; i <= steps; i++) {
           const t = i / steps;
-          model.stamp(Math.round(a.gx + dx * t), Math.round(a.gy + dy * t), PAINT_RADIUS);
+          model.stamp(Math.round(a.gx + dx * t), Math.round(a.gy + dy * t), paintRadius());
         }
       }
 
@@ -660,14 +692,14 @@
         isPainting = true;
         const cell = clientToGridCell(e.clientX, e.clientY);
         lastPointerCell = cell;
-        model.stamp(cell.gx, cell.gy, PAINT_RADIUS);
+        model.stamp(cell.gx, cell.gy, paintRadius());
         renderFrame();
       });
       canvas.addEventListener("pointermove", function (e) {
         if (!isPainting) return;
         const cell = clientToGridCell(e.clientX, e.clientY);
         if (lastPointerCell) stampLine(lastPointerCell, cell);
-        else model.stamp(cell.gx, cell.gy, PAINT_RADIUS);
+        else model.stamp(cell.gx, cell.gy, paintRadius());
         lastPointerCell = cell;
         renderFrame();
       });
@@ -688,6 +720,7 @@
         document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
         document.querySelectorAll("[data-i18n-content]").forEach(function (el) { el.setAttribute("content", t(el.dataset.i18nContent)); });
         document.querySelectorAll("[data-preset-id]").forEach(function (el) { el.textContent = t("preset." + el.dataset.presetId); });
+        document.querySelectorAll("[data-label-key]").forEach(function (el) { el.textContent = t(el.dataset.labelKey); });
         setPaused(paused);
         Array.prototype.forEach.call(langSwitch.children, function (b) {
           b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
@@ -703,6 +736,59 @@
         b.addEventListener("click", function () { applyLang(code); });
         langSwitch.appendChild(b);
       });
+
+      // Apariencia: grosor de línea (tamaño de rejilla) y paleta de colores
+      const thickSwitch = document.getElementById("thickSwitch");
+      const paletteSwitch = document.getElementById("paletteSwitch");
+      let thickId = "medium";
+
+      function store(key, value) {
+        try { window.localStorage.setItem(key, value); } catch (e) { /* almacenamiento no disponible */ }
+      }
+      function markSegments() {
+        Array.prototype.forEach.call(thickSwitch.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.id === thickId ? "true" : "false");
+        });
+        Array.prototype.forEach.call(paletteSwitch.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.id === paletteId ? "true" : "false");
+        });
+      }
+      function setThickness(id) {
+        const opt = THICKNESS.filter(function (o) { return o.id === id; })[0] || THICKNESS[1];
+        thickId = opt.id;
+        store("morfo-thick", thickId);
+        if (opt.n !== gridSize) {
+          gridSize = opt.n;
+          canvas.width = gridSize;
+          canvas.height = gridSize;
+          imageData = ctx.createImageData(gridSize, gridSize);
+          rgbaPixels = imageData.data;
+          const feed = model.feed;
+          const kill = model.kill;
+          model = GS.createModel({ size: gridSize, feed: feed, kill: kill });
+          model.reset(activePreset.seedRadius);
+          renderFrame();
+        }
+        markSegments();
+      }
+      function setPalette(id) {
+        paletteId = PALETTES[id] ? id : "neon";
+        paletteRGB = buildLut(PALETTES[paletteId]);
+        store("morfo-pal", paletteId);
+        markSegments();
+        renderFrame();
+      }
+      function addSegButton(container, id, labelKey, onClick) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.id = id;
+        b.dataset.labelKey = labelKey;
+        b.textContent = t(labelKey);
+        b.addEventListener("click", function () { onClick(id); });
+        container.appendChild(b);
+      }
+      THICKNESS.forEach(function (o) { addSegButton(thickSwitch, o.id, "thick." + o.id, setThickness); });
+      PALETTE_IDS.forEach(function (id) { addSegButton(paletteSwitch, id, "pal." + id, setPalette); });
 
       // Bucle principal
       let frames = 0;
@@ -743,6 +829,14 @@
         let stored = null;
         try { stored = window.localStorage.getItem("morfo-lang"); } catch (e) { /* ignorar */ }
         applyLang(window.MorfoI18n.detect(window.location.search, stored, navigator.language));
+        let storedThick = null;
+        let storedPal = null;
+        try {
+          storedThick = window.localStorage.getItem("morfo-thick");
+          storedPal = window.localStorage.getItem("morfo-pal");
+        } catch (e) { /* ignorar */ }
+        setThickness(storedThick || "medium");
+        setPalette(storedPal || "neon");
         window.requestAnimationFrame(loop);
       } catch (err) {
         reportError(err);

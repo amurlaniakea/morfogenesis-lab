@@ -102,3 +102,36 @@ test("i18n: detect respeta ?lang, preferencia guardada y navegador", () => {
   assert.equal(I.detect("", null, "fr-FR"), "fr");
   assert.equal(I.detect("", null, "de-DE"), "es");
 });
+
+test("i18n: existen las etiquetas de grosor y paleta usadas por la interfaz", () => {
+  const I = require("../src/i18n.js");
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const thick = [...html.matchAll(/\{ id: "(\w+)", n: \d+ \}/g)].map((m) => m[1]);
+  const pal = [...html.matchAll(/^\s+(\w+): \[\[\d+, \d+, \d+\]/gm)].map((m) => m[1]);
+  assert.deepEqual(thick, ["fine", "medium", "thick"]);
+  assert.equal(pal.length, 5);
+  for (const l of I.LANGS) {
+    for (const t of thick) assert.ok(I.STRINGS[l]["thick." + t], `${l}: falta thick.${t}`);
+    for (const p of pal) assert.ok(I.STRINGS[l]["pal." + p], `${l}: falta pal.${p}`);
+  }
+});
+
+test("rejilla 300×300 (por defecto de la interfaz): coral y mitosis sobreviven", () => {
+  for (const id of ["coral", "mitosis"]) {
+    const p = GS.PRESETS.find((q) => q.id === id);
+    const m = GS.createModel({ size: 300, rng: lcg(5), feed: p.f, kill: p.k });
+    m.reset(p.seedRadius);
+    m.step(2500);
+    const maxV = m.v.reduce((a, b) => (b > a ? b : a), 0);
+    assert.ok(maxV > 0.1, `${id} extinto en 300×300: maxV=${maxV}`);
+  }
+});
+
+test("la imagen de verificación del README existe", () => {
+  const img = path.join(__dirname, "..", "docs", "montaje-actual-vs-propuesto.png");
+  assert.ok(fs.statSync(img).size > 10000);
+  for (const f of ["README.md", "README.en.md", "README.fr.md"]) {
+    const txt = fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+    assert.ok(txt.includes("docs/montaje-actual-vs-propuesto.png"), `${f} no referencia la imagen`);
+  }
+});
