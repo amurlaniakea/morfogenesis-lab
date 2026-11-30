@@ -75,7 +75,7 @@ node --test tests/*.test.js              # tests del motor (Node >= 20, sin depe
 
 ```bibtex
 @software{sordo_martinez_morfogenesis_lab_2026,
-  author  = {Sordo Mart{\'i}nez, Pedro},
+  author  = {Sordo Martínez, Pedro},
   title   = {morfogenesis-lab: interactive Gray-Scott reaction-diffusion laboratory},
   year    = {2026},
   version = {v0.2.0},
